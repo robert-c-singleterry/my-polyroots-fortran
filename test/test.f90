@@ -38,4 +38,6 @@
         error stop 'incorrect roots'
     end if
 
+    Print *, 'Test passed.'
+
     end program polyroots_test_2
