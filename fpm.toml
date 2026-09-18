@@ -1,0 +1,27 @@
+name = "my-polyroots-fortran"
+version = "0.0.1"
+license = "FREE"
+author = ["Robert Singleterry"]
+maintainer = "robert.c.singleterry@gmail.com"
+copyright = "2026 Robert Singleterry"
+
+[build]
+auto-executables = false
+auto-examples = false
+auto-tests = true
+link = ["lapack", "blas"]
+
+[fortran]
+implicit-external = true
+
+[dev-dependencies]
+mersenne-twister-fortran = { git="https://github.com/jacobwilliams/mersenne-twister-fortran.git", tag = "1.0.1" }
+pyplot-fortran = { git="https://github.com/jacobwilliams/pyplot-fortran.git", tag = "3.2.0" }
+
+[[test]]
+name = "test"
+source-dir = "test"
+main = "test.f90"
+
+[dependencies]
+kind_parameters = { git = "git@gitlab.com:robert.singleterry-group/kind_parameters.git" }
