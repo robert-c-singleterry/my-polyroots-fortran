@@ -219,7 +219,7 @@ subroutine rpoly(op, degree, zeror, zeroi, istat)
             ff = ff*x + pt(nn)
             dx = ff/df
             x = x - dx
-        end do
+         end do
         bnd = x
 
         ! compute the derivative as the intial k polynomial
@@ -1333,7 +1333,9 @@ subroutine dqtcrt(a,zr,zi)
     if ( a(1)==0.0_wp ) then
         zr(1) = 0.0_wp
         zi(1) = 0.0_wp
-        call dcbcrt(a(2),zr(2),zi(2))
+! RCS: legacy way to do array sections - messes up lfortran without and a weird compile time option --legacy-array-sections
+        call dcbcrt(a(2:),zr(2:),zi(2:))
+!        call dcbcrt(a(2),zr(2),zi(2))
     else
         b = a(4)/(4.0_wp*a(5))
         c = a(3)/a(5)
@@ -2158,8 +2160,10 @@ subroutine cpzero(in, a, r, iflg, s)
                     end do
                     x = (-real(t(imax), wp)/real(t(n1), wp))**(1.0_wp/(imax - n1))
                     do
-                        x = 2.0_wp*x
-                        call cpevl(n, 0, t(n1), cmplx(x, 0.0_wp, wp), ctmp, btmp, .false.)
+                       x = 2.0_wp*x
+! RCS: legacy way to do array sections - messes up lfortran without and a weird compile time option --legacy-array-sections
+                        call cpevl(n, 0, t(n1:), cmplx(x, 0.0_wp, wp), ctmp, btmp, .false.)
+!                        call cpevl(n, 0, t(n1), cmplx(x, 0.0_wp, wp), ctmp, btmp, .false.)
                         pn = ctmp(1)
                         if (real(pn, wp) >= 0.0_wp) exit
                     end do
@@ -2167,7 +2171,9 @@ subroutine cpzero(in, a, r, iflg, s)
                     v = x
                     do
                         x = 0.5_wp*(u + v)
-                        call cpevl(n, 0, t(n1), cmplx(x, 0.0_wp, wp), ctmp, btmp, .false.)
+! RCS: legacy way to do array sections - messes up lfortran without and a weird compile time option --legacy-array-sections
+                        call cpevl(n, 0, t(n1:), cmplx(x, 0.0_wp, wp), ctmp, btmp, .false.)
+!                        call cpevl(n, 0, t(n1), cmplx(x, 0.0_wp, wp), ctmp, btmp, .false.)
                         pn = ctmp(1)
                         if (real(pn, wp) > 0.0_wp) v = x
                         if (real(pn, wp) <= 0.0_wp) u = x
@@ -2213,7 +2219,9 @@ subroutine cpzero(in, a, r, iflg, s)
             if (nr == n) then
                 ! calculate error bounds for zeros
                 do nr = 1, n
-                    call cpevl(n, n, a, r(nr), t, t(n + 2), .true.)
+! RCS: legacy way to do array sections - messes up lfortran without and a weird compile time option --legacy-array-sections
+                    call cpevl(n, n, a, r(nr), t, t(n + 2:), .true.)
+!                    call cpevl(n, n, a, r(nr), t, t(n + 2), .true.)
                     x = abs(cmplx(abs(real(t(1), wp)), abs(aimag(t(1))), wp) + t(n + 2))
                     s(nr) = 0.0_wp
                     do i = 1, n
